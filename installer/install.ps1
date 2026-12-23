@@ -9,11 +9,20 @@ try {
     }
 
     $dll = 'kbdapswa.dll'
+
+    # Windows keeps a loaded layout DLL locked against overwriting, so move an old one aside.
+    function Install-Dll($source, $dir) {
+        Get-ChildItem "$dir\$dll.old*" | Remove-Item -Force -ErrorAction SilentlyContinue
+        if (Test-Path "$dir\$dll") {
+            Rename-Item "$dir\$dll" "$dll.old$(Get-Random)"
+        }
+        Copy-Item $source "$dir\$dll"
+    }
     if ([Environment]::Is64BitOperatingSystem) {
-        Copy-Item "$PSScriptRoot\amd64\$dll" "$env:windir\System32\$dll" -Force
-        Copy-Item "$PSScriptRoot\wow64\$dll" "$env:windir\SysWOW64\$dll" -Force
+        Install-Dll "$PSScriptRoot\amd64\$dll" "$env:windir\System32"
+        Install-Dll "$PSScriptRoot\wow64\$dll" "$env:windir\SysWOW64"
     } else {
-        Copy-Item "$PSScriptRoot\i386\$dll" "$env:windir\System32\$dll" -Force
+        Install-Dll "$PSScriptRoot\i386\$dll" "$env:windir\System32"
     }
 
     # Register the layout, reusing our own entry if it is already there.
