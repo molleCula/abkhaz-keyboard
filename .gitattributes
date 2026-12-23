@@ -2,3 +2,4 @@
 *.ps1 -text
 installer/README.txt -text
 *.ico binary
+*.png binary
