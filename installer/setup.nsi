@@ -11,6 +11,8 @@ ShowInstDetails show
 
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Apswa"
 
+!define MUI_ICON "apswa.ico"
+!define MUI_UNICON "apswa.ico"
 !define MUI_FINISHPAGE_TEXT "Раскладка установлена. Перезагрузите компьютер, чтобы она заработала."
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -38,6 +40,7 @@ Section
 
   SetRegView 64
   WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayName" "Аԥсуа (Apswa), абхазская раскладка"
+  WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\uninstall.exe"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\uninstall.exe"'
   WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoModify" 1
   WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoRepair" 1

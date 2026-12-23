@@ -1,0 +1,9 @@
+Package: apswa-keyboard
+Version: VERSION
+Architecture: all
+Maintainer: molleCula <344365825+molleCula@users.noreply.github.com>
+Depends: xkb-data
+Section: x11
+Priority: optional
+Description: Apswa, an Abkhaz keyboard layout
+ The same keys as the Apswa layout for Windows.

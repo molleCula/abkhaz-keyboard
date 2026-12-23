@@ -1,0 +1,28 @@
+#!/bin/sh
+# Run by the .deb and .rpm scripts and by install.sh: configure, triggered or remove.
+set -e
+
+# The person who ran the installation, if it can be told.
+user="${SUDO_USER:-}"
+if [ -z "$user" ] && [ -n "${PKEXEC_UID:-}" ]; then
+    user=$(id -nu "$PKEXEC_UID")
+fi
+as_user() {
+    if [ -n "$user" ] && [ "$user" != root ]; then
+        runuser -u "$user" -- env HOME="$(getent passwd "$user" | cut -d: -f6)" "$@" || true
+    fi
+}
+
+[ -n "${1:-}" ] || exit 0
+
+case "$1" in
+    configure)
+        /usr/lib/apswa-keyboard/register
+        as_user /usr/bin/apswa-compose ;;
+    triggered)
+        # xkb-data was updated and replaced the layout list.
+        /usr/lib/apswa-keyboard/register ;;
+    remove)
+        /usr/lib/apswa-keyboard/register --remove
+        as_user /usr/bin/apswa-compose --remove ;;
+esac
