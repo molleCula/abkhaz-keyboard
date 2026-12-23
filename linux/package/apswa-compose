@@ -1,0 +1,13 @@
+#!/bin/sh
+# Turns the ` and \ dead keys of Apswa on for the current user (or off with --remove).
+set -eu
+file="${XCOMPOSEFILE:-$HOME/.XCompose}"
+line='include "/usr/share/apswa-keyboard/apswa.compose"'
+
+if [ "${1:-}" = "--remove" ]; then
+    [ -f "$file" ] && sed -i '\|/usr/share/apswa-keyboard/|d' "$file"
+    exit 0
+fi
+# A new file has to pull in the system sequences, or they would be lost.
+[ -f "$file" ] || printf 'include "%%L"\n' > "$file"
+grep -qF "$line" "$file" || printf '%s\n' "$line" >> "$file"

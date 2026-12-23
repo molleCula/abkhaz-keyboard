@@ -1,0 +1,27 @@
+#!/bin/sh
+# Adds Apswa to the list of layouts that desktop settings show, or removes it (--remove).
+set -eu
+
+entry=$(mktemp)
+trap 'rm -f "$entry"' EXIT
+cat > "$entry" <<'XML'
+    <!-- apswa begin -->
+    <layout>
+      <configItem>
+        <name>apswa</name>
+        <shortDescription>АБХ</shortDescription>
+        <description>Аԥсуа (Abkhaz, Apswa)</description>
+        <languageList><iso639Id>abk</iso639Id></languageList>
+      </configItem>
+      <variantList/>
+    </layout>
+    <!-- apswa end -->
+XML
+
+for name in evdev.xml base.xml; do
+    file=/usr/share/X11/xkb/rules/$name
+    { [ -f "$file" ] && [ ! -L "$file" ]; } || continue
+    sed -i '/<!-- apswa begin -->/,/<!-- apswa end -->/d' "$file"
+    [ "${1:-}" != "--remove" ] || continue
+    sed -i "/<\/layoutList>/e cat $entry" "$file"
+done
