@@ -2,7 +2,8 @@
  * Apswa - Abkhaz keyboard layout for Windows.
  *
  * Letter positions are those of "Apswa 02" (2010). New in this version:
- * the letters that needed a dead key can also be typed with AltGr.
+ * the letters that needed a dead key can also be typed with AltGr, and AltGr
+ * gives the Russian letters and the backslash that the layout had no key for.
  */
 #include "kbdtypes.h"
 #include "keys.h"
@@ -30,7 +31,7 @@ static KEY main_keys[] = {
     P('9', '9', '('),    P('0', '0', ')'),    P(0xBD, '-', '_'),   P(0xBB, '=', '+'),
 
     /* Q row */
-    L ('Q', 0x049F, 0x049E),                  /* ҟ */
+    LA('Q', 0x049F, 0x049E, 0x0439, 0x0419),  /* ҟ, AltGr й */
     LA('W', 0x0446, 0x0426, 0x04B5, 0x04B4),  /* ц, AltGr ҵ */
     L ('E', 0x0443, 0x0423),                  /* у */
     LA('R', 0x043A, 0x041A, 0x049B, 0x049A),  /* к, AltGr қ */
@@ -38,30 +39,30 @@ static KEY main_keys[] = {
     L ('Y', 0x043D, 0x041D),                  /* н */
     LA('U', 0x0433, 0x0413, 0x04F7, 0x04F6),  /* г, AltGr ӷ */
     L ('I', 0x0448, 0x0428),                  /* ш */
-    L ('O', 0x04D9, 0x04D8),                  /* ә */
+    LA('O', 0x04D9, 0x04D8, 0x0449, 0x0429),  /* ә, AltGr щ */
     LA('P', 0x0437, 0x0417, 0x04E1, 0x04E0),  /* з, AltGr ӡ */
     LA(0xDB, 0x0445, 0x0425, 0x04B3, 0x04B2), /* х, AltGr ҳ */
-    L (0xDD, 0x04BF, 0x04BE),                 /* ҿ */
+    LA(0xDD, 0x04BF, 0x04BE, 0x044A, 0x042A), /* ҿ, AltGr ъ */
 
     /* A row */
     L('A', 0x0444, 0x0424), L('S', 0x044B, 0x042B), L('D', 0x0432, 0x0412),
     L('F', 0x0430, 0x0410),
     LA('G', 0x043F, 0x041F, 0x0525, 0x0524),  /* п, AltGr ԥ */
     L('H', 0x0440, 0x0420), L('J', 0x043E, 0x041E), L('K', 0x043B, 0x041B),
-    L('L', 0x0434, 0x0414), L(0xBA, 0x0436, 0x0416), L(0xDE, 0x04BD, 0x04BC),
+    L('L', 0x0434, 0x0414), L(0xBA, 0x0436, 0x0416), LA(0xDE, 0x04BD, 0x04BC, 0x044D, 0x042D), /* ҽ, AltGr э */
 
     /* Z row */
-    L ('Z', 0x045F, 0x040F),                  /* џ */
+    LA('Z', 0x045F, 0x040F, 0x044F, 0x042F),  /* џ, AltGr я */
     LA('X', 0x0447, 0x0427, 0x04B7, 0x04B6),  /* ч, AltGr ҷ */
     L ('C', 0x0441, 0x0421), L('V', 0x043C, 0x041C), L('B', 0x0438, 0x0418),
     LA('N', 0x0442, 0x0422, 0x04AD, 0x04AC),  /* т, AltGr ҭ */
-    L ('M', 0x044C, 0x042C), L(0xBC, 0x0431, 0x0411), L(0xBE, 0x04A9, 0x04A8),
+    L ('M', 0x044C, 0x042C), L(0xBC, 0x0431, 0x0411), LA(0xBE, 0x04A9, 0x04A8, 0x044E, 0x042E), /* ҩ, AltGr ю */
     P (0xBF, '.', ','),
 
     /* Dead keys. The row after each one names its dead character. */
-    { 0xC0, 0, { DK,   0x2014, __,   __, __ } },
+    { 0xC0, CAPLOKALTGR, { DK, 0x2014, __, 0x0451, 0x0401 } },  /* AltGr ё */
     { 0xFF, 0, { 0xA0, __,     __,   __, __ } },
-    { 0xDC, 0, { DK,   '/',    0x1C, __, __ } },
+    { 0xDC, 0, { DK,   '/',    0x1C, '\\', '|' } },
     { 0xFF, 0, { 0x0301, __,   __,   __, __ } },
 
     { VK_SPACE,   0, { ' ',  ' ',  ' ',  __, __ } },
