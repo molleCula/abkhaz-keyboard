@@ -1,0 +1,3 @@
+LIBRARY kbdapswa.dll
+EXPORTS
+    KbdLayerDescriptor @1
