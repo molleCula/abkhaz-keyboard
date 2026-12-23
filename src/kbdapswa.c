@@ -150,7 +150,10 @@ static DEADKEY dead_keys[] = {
     A(0x2116), A(0x003B), A(0x0025), A(0x003A), A(0x003F), A(0x002A),
     A(0x0028), A(0x0029), A(0x002D), A(0x005F), A(0x003D), A(0x002B),
     A(0x002E), A(0x002C), A(0x002F), A(0x005C), A(0x007C), A(0x2014),
-    { MAKELONG(' ', 0x00A0), 0x00A0, 0 },
+    /* Two dead keys in a row give the second key's own character: ` ` is ё, \ \ is \. */
+    { MAKELONG(0x00A0, 0x00A0), 0x0451, 0 }, { MAKELONG(0x00A0, 0x0301), 0x0451, 0 },
+    { MAKELONG(0x0301, 0x00A0), '\\', 0 },   { MAKELONG(0x0301, 0x0301), '\\', 0 },
+    { MAKELONG(' ', 0x00A0), ' ', 0 },
     { MAKELONG(' ', 0x0301), 0x0301, 0 },
     { 0, 0, 0 }
 };
