@@ -8,11 +8,11 @@
 
 ## Сборка
 
-Нужны mingw-w64 (`gcc-mingw-w64`) и Python 3:
+Нужны mingw-w64 (`gcc-mingw-w64`), NSIS (`nsis`) и Python 3:
 
     ./build.sh
 
-Получается `dist/apswa-keyboard.zip`: DLL для 64- и 32-битной Windows и установщик.
+Получается `dist/apswa-setup.exe`, установщик одним файлом, и `dist/apswa-keyboard.zip` с теми же DLL и скриптами.
 
 ## Где что
 

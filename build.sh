@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds the three layout DLLs with mingw-w64 and packs the installer zip into dist/.
+# Builds the three layout DLLs with mingw-w64 and packs apswa-setup.exe
+# and a zip with the same scripts into dist/. Needs makensis (package nsis).
 set -eu
 cd "$(dirname "$0")"
 rm -rf build dist && mkdir -p build dist/amd64 dist/wow64 dist/i386
@@ -20,3 +21,5 @@ python3 fix_sections.py dist/*/kbdapswa.dll
 cp installer/*.ps1 installer/*.cmd installer/*.txt dist/
 (cd dist && python3 -m zipfile -c ../build/apswa-keyboard.zip .)
 mv build/apswa-keyboard.zip dist/
+cp installer/setup.nsi dist/
+(cd dist && makensis -V2 -INPUTCHARSET UTF8 setup.nsi && rm setup.nsi)

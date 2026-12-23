@@ -1,5 +1,6 @@
 ﻿# Installs the Apswa keyboard and adds Abkhaz as a separate input language.
 $ErrorActionPreference = 'Stop'
+$code = 0
 Start-Transcript -Path (Join-Path $PSScriptRoot 'install.log') -Force | Out-Null
 
 try {
@@ -77,12 +78,15 @@ try {
     $after = Get-WinUserLanguageList | Where-Object { $_.LanguageTag -like 'ab*' }
     if ($after.InputMethodTips -notcontains "${langId}:$klid") {
         Write-Warning 'Windows не привязал раскладку к абхазскому языку. Пришлите файл install.log.'
+        $code = 2
     } else {
         Write-Host ''
         Write-Host 'Готово. Выйдите из Windows и войдите снова.'
     }
 } catch {
     Write-Host "Ошибка: $_" -ForegroundColor Red
+    $code = 1
 } finally {
     Stop-Transcript | Out-Null
 }
+exit $code
